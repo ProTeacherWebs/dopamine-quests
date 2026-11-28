@@ -6,11 +6,11 @@
 - [x] 1.3 Инициализировать git-репозиторий, настроить `.gitignore` и сделать коммит №1.
 
 ## Шаг 2. Ядро данных, хранилище и Gemini 3.1 Flash Lite API
-- [ ] 2.1 Описать TypeScript-типы и Zod-схемы (`src/types/quest.ts`).
-- [ ] 2.2 Реализовать сервис `src/lib/gemini.ts` с поддержкой `gemini-3.1-flash-lite` (фолбэк на `gemini-3.1-flash-lite-preview` и прозрачный демо-режим без ключа).
-- [ ] 2.3 Создать серверные API-роуты `/api/health`, `/api/quests/parse`, `/api/quests/simplify`, `/api/quests/unstick`.
-- [ ] 2.4 Реализовать `localStorage`-слой (`src/lib/storage.ts`), `QuestContext` и хук голосового ввода `useVoiceInput.ts`.
-- [ ] 2.5 Прогнать `lint`, `tsc`, `build` и сделать коммит №2.
+- [x] 2.1 Описать TypeScript-типы и Zod-схемы (`src/types/quest.ts`).
+- [x] 2.2 Реализовать сервис `src/lib/gemini.ts` с поддержкой `gemini-3.1-flash-lite` (фолбэк на `gemini-3.1-flash-lite-preview` и прозрачный демо-режим без ключа).
+- [x] 2.3 Создать серверные API-роуты `/api/health`, `/api/quests/parse`, `/api/quests/simplify`, `/api/quests/unstick`.
+- [x] 2.4 Реализовать `localStorage`-слой (`src/lib/storage.ts`), `QuestContext` и хук голосового ввода `useVoiceInput.ts`.
+- [x] 2.5 Прогнать `lint`, `tsc`, `build` и сделать коммит №2.
 
 ## Шаг 3. Дизайн-система, навигация и экран «Квесты»
 - [ ] 3.1 Настроить тёмную уютную палитру, шрифты `Plus Jakarta Sans` + `JetBrains Mono` и поддержку режима «Уменьшить анимации».
