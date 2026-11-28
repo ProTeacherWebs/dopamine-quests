@@ -61,7 +61,7 @@ function withTodayActive(activeDays: string[]): string[] {
 }
 
 export function QuestProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<DopamineState>(createStarterState);
+  const [state, setState] = useState<DopamineState>(() => createStarterState());
   const [hydrated, setHydrated] = useState(false);
   const [celebration, setCelebration] = useState<DopamineCelebration | null>(
     null
@@ -248,7 +248,7 @@ export function QuestProvider({ children }: { children: React.ReactNode }) {
   );
 
   const resetAllData = useCallback(() => {
-    const fresh = createStarterState();
+    const fresh = createStarterState(getTodayIsoDate(), new Date().toISOString());
     setState(fresh);
     saveStateToStorage(fresh);
   }, []);

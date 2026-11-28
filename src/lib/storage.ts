@@ -24,12 +24,14 @@ export function createId(prefix = "id"): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export function createStarterState(): DopamineState {
-  const now = new Date().toISOString();
+export function createStarterState(
+  todayIso = "2026-01-01",
+  nowIso = "2026-01-01T00:00:00.000Z"
+): DopamineState {
   return {
     version: 1,
     xp: 40,
-    activeDays: [getTodayIsoDate()],
+    activeDays: [todayIso],
     quests: [
       {
         id: "quest_starter_1",
@@ -55,7 +57,7 @@ export function createStarterState(): DopamineState {
         ],
         encouragement: "Чистый стол сразу снижает шум в голове.",
         status: "active",
-        createdAt: now,
+        createdAt: nowIso,
       },
       {
         id: "quest_starter_2",
@@ -81,7 +83,7 @@ export function createStarterState(): DopamineState {
         ],
         encouragement: "Самое сложное — первые 2 минуты. Дальше пойдёт легче!",
         status: "active",
-        createdAt: now,
+        createdAt: nowIso,
       },
     ],
     sessions: [],
@@ -98,10 +100,12 @@ export function loadStateFromStorage(): DopamineState {
   if (typeof window === "undefined") {
     return createStarterState();
   }
+  const freshStarter = () =>
+    createStarterState(getTodayIsoDate(), new Date().toISOString());
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const initial = createStarterState();
+      const initial = freshStarter();
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
       return initial;
     }
@@ -110,9 +114,9 @@ export function loadStateFromStorage(): DopamineState {
     if (validated.success) {
       return validated.data;
     }
-    return createStarterState();
+    return freshStarter();
   } catch {
-    return createStarterState();
+    return freshStarter();
   }
 }
 
